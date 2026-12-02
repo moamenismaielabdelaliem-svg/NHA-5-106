@@ -1,0 +1,157 @@
+table FACT_CERTIFICATES
+	lineageTag: 7536c097-eaf9-4c74-a176-6f81c17b963b
+
+	column CERTIFICATE_KEY
+		dataType: string
+		lineageTag: 3619b75b-2c10-4b32-a92e-59142f8b74cd
+		summarizeBy: none
+		sourceColumn: CERTIFICATE_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSPECTION_ID
+		dataType: string
+		lineageTag: c8527381-cd18-4ba9-83bf-c798106d0abb
+		summarizeBy: none
+		sourceColumn: INSPECTION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSP_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 11ca4ae8-b3fd-4846-8c8c-f8a3f1374fa9
+		summarizeBy: none
+		sourceColumn: INSP_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IMO
+		dataType: double
+		lineageTag: 0a22acaf-4ed4-4bae-b5e3-a32512c1039a
+		summarizeBy: none
+		sourceColumn: IMO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COMPANY_IMO
+		dataType: double
+		lineageTag: 33f369a6-ec25-43fa-a1e5-9506195c79c9
+		summarizeBy: sum
+		sourceColumn: COMPANY_IMO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PORT_KEY
+		dataType: string
+		lineageTag: b5f0996b-ae9a-41ec-a8e3-2d559203e6cb
+		summarizeBy: none
+		sourceColumn: PORT_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CERT_CODE
+		dataType: double
+		lineageTag: 29b63653-4fe9-49f1-97f6-83f1ec1609e4
+		summarizeBy: none
+		sourceColumn: CERT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ISSUING_AUTHORITY
+		dataType: string
+		lineageTag: 982c91de-ff27-4ad2-9ee1-392421e6f06f
+		summarizeBy: none
+		sourceColumn: ISSUING_AUTHORITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATE_OF_ISSUE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e8e13457-7344-4166-ade4-ae95b88b0050
+		summarizeBy: none
+		sourceColumn: DATE_OF_ISSUE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATE_OF_EXPIRE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e5f6d318-223c-4602-9aeb-f6fdbee2a44e
+		summarizeBy: none
+		sourceColumn: DATE_OF_EXPIRE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SURVEYING_AUTHORITY
+		dataType: string
+		lineageTag: dab726b0-fc01-41e4-8e0b-9a2908b351c7
+		summarizeBy: none
+		sourceColumn: SURVEYING_AUTHORITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATE_OF_SURVEY
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5377fed0-7b6f-42a9-acb4-9efb1997da61
+		summarizeBy: none
+		sourceColumn: DATE_OF_SURVEY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SURVEYED_PORT
+		dataType: string
+		lineageTag: 4e58a5d9-95c8-4fad-ab60-165e46b676e5
+		summarizeBy: none
+		sourceColumn: SURVEYED_PORT
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_EXPIRED_AT_INSPECTION
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6ce7c3f0-daf6-42ad-852e-482e9e318705
+		summarizeBy: none
+		sourceColumn: IS_EXPIRED_AT_INSPECTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column DAYS_TO_EXPIRY
+		dataType: double
+		lineageTag: 3f1ce39c-0acf-43de-bd5e-ee0303c07893
+		summarizeBy: sum
+		sourceColumn: DAYS_TO_EXPIRY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FACT_CERTIFICATES = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("FFTZNPL-IP42115.snowflakecomputing.com","my_wh",[Implementation="2.0"]),
+				    VESSEL_DETENTION_Database = Source{[Name="VESSEL_DETENTION",Kind="Database"]}[Data],
+				    GOLD_Schema = VESSEL_DETENTION_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FACT_CERTIFICATES_Table = GOLD_Schema{[Name="FACT_CERTIFICATES",Kind="Table"]}[Data]
+				in
+				    FACT_CERTIFICATES_Table
+
+	annotation PBI_ResultType = Table
+

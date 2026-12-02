@@ -1,0 +1,74 @@
+table DIM_COMPANY
+	lineageTag: 11047811-7930-4bd5-8834-97c83ddbc019
+
+	column COMPANY_IMO
+		dataType: double
+		lineageTag: 4ec97a86-3b60-44fe-a9fd-3956b3b2bf54
+		summarizeBy: none
+		sourceColumn: COMPANY_IMO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COMPANY_NAME
+		dataType: string
+		lineageTag: 7909d5f3-cb6b-4cd2-8140-46ecf16a127a
+		summarizeBy: none
+		sourceColumn: COMPANY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPANY_RESIDENCE
+		dataType: string
+		lineageTag: b29a38f8-ba89-441e-9f0d-16938d979d33
+		summarizeBy: none
+		sourceColumn: COMPANY_RESIDENCE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPANY_REGISTERED
+		dataType: string
+		lineageTag: 057b0663-9cfb-4ae2-a88a-2458d594c2a6
+		summarizeBy: none
+		sourceColumn: COMPANY_REGISTERED
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPANY_PHONE
+		dataType: string
+		lineageTag: 96e3e490-1684-4aee-a853-50fa3102e2a1
+		summarizeBy: none
+		sourceColumn: COMPANY_PHONE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPANY_FAX
+		dataType: string
+		lineageTag: 329765cd-9ffb-49d5-a736-41e6f7c942c9
+		summarizeBy: none
+		sourceColumn: COMPANY_FAX
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMPANY_EMAIL
+		dataType: string
+		lineageTag: 91556435-4af1-473f-b05a-7b9f0901c28b
+		summarizeBy: none
+		sourceColumn: COMPANY_EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_COMPANY = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("FFTZNPL-IP42115.snowflakecomputing.com","my_wh",[Implementation="2.0"]),
+				    VESSEL_DETENTION_Database = Source{[Name="VESSEL_DETENTION",Kind="Database"]}[Data],
+				    GOLD_Schema = VESSEL_DETENTION_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_COMPANY_Table = GOLD_Schema{[Name="DIM_COMPANY",Kind="Table"]}[Data]
+				in
+				    DIM_COMPANY_Table
+
+	annotation PBI_ResultType = Table
+

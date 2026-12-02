@@ -1,0 +1,132 @@
+table FACT_DEFICIENCIES
+	lineageTag: beb7dc10-8fed-4f37-980d-40fe1edf02ae
+
+	column DEFICIENCY_KEY
+		dataType: string
+		lineageTag: 9c1fb53b-8a3d-47c9-b3d2-1f94f29fb496
+		summarizeBy: none
+		sourceColumn: DEFICIENCY_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSPECTION_ID
+		dataType: string
+		lineageTag: 7a1078f2-f39e-49c0-ba83-4b3ba8912f5c
+		summarizeBy: none
+		sourceColumn: INSPECTION_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSP_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 613d54f5-3cdf-4568-9ecf-b21f6fe106ab
+		summarizeBy: none
+		sourceColumn: INSP_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IMO
+		dataType: double
+		lineageTag: 9bebf284-b272-46b8-ab5f-cdeac04e1744
+		summarizeBy: none
+		sourceColumn: IMO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COMPANY_IMO
+		dataType: double
+		lineageTag: df80f5e1-cc70-4be1-8da5-3e30c811a350
+		summarizeBy: sum
+		sourceColumn: COMPANY_IMO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PORT_KEY
+		dataType: string
+		lineageTag: 3cd5a9df-2d26-4f0d-8650-e25a9471fa36
+		summarizeBy: none
+		sourceColumn: PORT_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEF_NO
+		dataType: double
+		lineageTag: 8987dbce-d5ae-48f9-ae5c-39b0880e6fbe
+		summarizeBy: sum
+		sourceColumn: DEF_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEF_CODE
+		dataType: string
+		lineageTag: 4ab33d49-7bb9-4ee7-92ae-fdebe89a7e33
+		summarizeBy: none
+		sourceColumn: DEF_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column SPECIFIC_DEF_NATURE
+		dataType: string
+		lineageTag: 52546993-c9fd-4ab4-b095-74149ab663d7
+		summarizeBy: none
+		sourceColumn: SPECIFIC_DEF_NATURE
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_GROUND_FOR_DETENTION
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4d5022c0-bdf7-4fff-b770-7c0ab77884e0
+		summarizeBy: none
+		sourceColumn: IS_GROUND_FOR_DETENTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column INSPECTION_IS_DETAINED
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6f6168e4-2463-4c0e-94cc-fb716201ed6e
+		summarizeBy: none
+		sourceColumn: INSPECTION_IS_DETAINED
+
+		annotation SummarizationSetBy = Automatic
+
+	column RO_RESPONSIBILITY
+		dataType: string
+		lineageTag: c3aec0f5-741e-4ac3-aae6-d40d942de79a
+		summarizeBy: none
+		sourceColumn: RO_RESPONSIBILITY
+
+		annotation SummarizationSetBy = Automatic
+
+	column IS_RO_RESPONSIBLE
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 84b0ba91-9c01-42da-a247-319a9ca5fce2
+		summarizeBy: none
+		sourceColumn: IS_RO_RESPONSIBLE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FACT_DEFICIENCIES = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("FFTZNPL-IP42115.snowflakecomputing.com","my_wh",[Implementation="2.0"]),
+				    VESSEL_DETENTION_Database = Source{[Name="VESSEL_DETENTION",Kind="Database"]}[Data],
+				    GOLD_Schema = VESSEL_DETENTION_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    FACT_DEFICIENCIES_Table = GOLD_Schema{[Name="FACT_DEFICIENCIES",Kind="Table"]}[Data]
+				in
+				    FACT_DEFICIENCIES_Table
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,125 @@
+table DIM_SHIP
+	lineageTag: 7c063529-479b-4c0f-b07c-456aa0ee4c17
+
+	column IMO
+		dataType: double
+		lineageTag: 5b3f6a6f-ac73-4656-9464-4c955c991b62
+		summarizeBy: none
+		sourceColumn: IMO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SHIP_NAME
+		dataType: string
+		lineageTag: 4cd474b1-af17-4727-99e4-199af4169911
+		summarizeBy: none
+		sourceColumn: SHIP_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column MMSI
+		dataType: double
+		lineageTag: 186d8617-642a-4ffb-acb5-c6afe147744f
+		summarizeBy: sum
+		sourceColumn: MMSI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CALLSIGN
+		dataType: string
+		lineageTag: 8ea7712e-b78e-4fbc-8720-8f1e34c7c62c
+		summarizeBy: none
+		sourceColumn: CALLSIGN
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASS_SOCIETY
+		dataType: string
+		lineageTag: 2ef1ac41-5767-4c89-ac02-a0a4313fce55
+		summarizeBy: none
+		sourceColumn: CLASS_SOCIETY
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLAG
+		dataType: string
+		lineageTag: a357e916-5aea-4352-b3b2-bc0e76349a27
+		summarizeBy: none
+		sourceColumn: FLAG
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIP_TYPE
+		dataType: string
+		lineageTag: 774b92a0-fb87-40b0-a554-b79d95449d6e
+		summarizeBy: none
+		sourceColumn: SHIP_TYPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column KEEL_LAID
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 773719fe-33d4-4f49-846c-bd77269dceb2
+		summarizeBy: none
+		sourceColumn: KEEL_LAID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BUILD_YEAR
+		dataType: double
+		lineageTag: cb3056dd-854a-4687-b22b-34ed3e0c17b2
+		summarizeBy: sum
+		sourceColumn: BUILD_YEAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEADWEIGHT
+		dataType: double
+		lineageTag: f4ed2d67-8dbf-4e20-a722-58e98f1e2a15
+		summarizeBy: sum
+		sourceColumn: DEADWEIGHT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TONNAGE
+		dataType: double
+		lineageTag: d78af0fb-e1be-454f-b00c-04ea1e536ded
+		summarizeBy: sum
+		sourceColumn: TONNAGE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SHIP_SIZE_CATEGORY
+		dataType: string
+		lineageTag: c645d585-61dc-4a14-9d7a-4dd615885d3d
+		summarizeBy: none
+		sourceColumn: SHIP_SIZE_CATEGORY
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_SHIP = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("FFTZNPL-IP42115.snowflakecomputing.com","my_wh",[Implementation="2.0"]),
+				    VESSEL_DETENTION_Database = Source{[Name="VESSEL_DETENTION",Kind="Database"]}[Data],
+				    GOLD_Schema = VESSEL_DETENTION_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_SHIP_Table = GOLD_Schema{[Name="DIM_SHIP",Kind="Table"]}[Data]
+				in
+				    DIM_SHIP_Table
+
+	annotation PBI_ResultType = Table
+

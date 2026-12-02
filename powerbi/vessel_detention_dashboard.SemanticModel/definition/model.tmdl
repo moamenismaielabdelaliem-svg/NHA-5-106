@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DIM_CERTIFICATES_TYPE","DIM_COMPANY","DIM_DEFICIENCY_TYPE","DIM_PORT","DIM_SHIP","FACT_CERTIFICATES","FACT_DEFICIENCIES","FACT_INSPECTIONS"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_CERTIFICATES_TYPE
+ref table DIM_COMPANY
+ref table DIM_DEFICIENCY_TYPE
+ref table DIM_PORT
+ref table DIM_SHIP
+ref table FACT_CERTIFICATES
+ref table FACT_DEFICIENCIES
+ref table FACT_INSPECTIONS
+
+ref cultureInfo en-US
+

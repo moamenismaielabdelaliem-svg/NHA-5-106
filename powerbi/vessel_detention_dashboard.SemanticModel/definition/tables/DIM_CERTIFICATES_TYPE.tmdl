@@ -1,0 +1,34 @@
+table DIM_CERTIFICATES_TYPE
+	lineageTag: 269c4936-e8ce-4053-82e8-06c70b850dd2
+
+	column CERT_CODE
+		dataType: double
+		lineageTag: f034495f-56ed-4015-a351-98b146ff8311
+		summarizeBy: none
+		sourceColumn: CERT_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CERT_NATURE
+		dataType: string
+		lineageTag: ee391d2c-3a8e-49b1-aef3-3e1e890dfd86
+		summarizeBy: none
+		sourceColumn: CERT_NATURE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_CERTIFICATES_TYPE = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases("FFTZNPL-IP42115.snowflakecomputing.com","my_wh",[Implementation="2.0"]),
+				    VESSEL_DETENTION_Database = Source{[Name="VESSEL_DETENTION",Kind="Database"]}[Data],
+				    GOLD_Schema = VESSEL_DETENTION_Database{[Name="GOLD",Kind="Schema"]}[Data],
+				    DIM_CERTIFICATES_TYPE_Table = GOLD_Schema{[Name="DIM_CERTIFICATES_TYPE",Kind="Table"]}[Data]
+				in
+				    DIM_CERTIFICATES_TYPE_Table
+
+	annotation PBI_ResultType = Table
+
