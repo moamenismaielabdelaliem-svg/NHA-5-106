@@ -1,0 +1,88 @@
+relationship 56a7fa90-7e4d-407d-b747-70efccc12fdd
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FACT_INSPECTIONS.INSP_DATE
+	toColumn: LocalDateTable_487600ec-cd0d-4ba1-9464-4973f0e97d94.Date
+
+relationship 8e90abfa-94e3-41d0-8936-41cf8715b304
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FACT_INSPECTIONS.DATE_OF_RELEASE
+	toColumn: LocalDateTable_08f5b9c6-19d7-497d-89e1-25e194a5a507.Date
+
+relationship 1a834f4b-a4bf-4bd0-a968-7929932dad1b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FACT_DEFICIENCIES.INSP_DATE
+	toColumn: LocalDateTable_90905178-ecab-46c8-b72d-a3cfbc46d1fd.Date
+
+relationship d6555977-4899-4aff-8437-164f0b7c51e4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FACT_CERTIFICATES.INSP_DATE
+	toColumn: LocalDateTable_79016c0f-c848-44bd-aa3c-7d96037102db.Date
+
+relationship 2b078ea3-4f08-4da9-8284-2e6df976ccf6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FACT_CERTIFICATES.DATE_OF_ISSUE
+	toColumn: LocalDateTable_411f7fc7-af7b-4bc2-8af3-67aef30718eb.Date
+
+relationship e74c336e-634a-48e0-af97-4e5aaeb97152
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FACT_CERTIFICATES.DATE_OF_EXPIRE
+	toColumn: LocalDateTable_ff54c982-3799-40b7-ba65-c0868e0d46b1.Date
+
+relationship 7f162f34-aa23-4949-b067-966060ca1ce4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FACT_CERTIFICATES.DATE_OF_SURVEY
+	toColumn: LocalDateTable_85c8bea4-e91d-43d3-b1b9-94b7ddbdc58b.Date
+
+relationship 5e4e495e-ff08-4cec-a76e-397aeb295cf3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DIM_SHIP.KEEL_LAID
+	toColumn: LocalDateTable_dd777caa-5451-4b86-9c5d-fc8c8115a9d4.Date
+
+relationship AutoDetected_81716f64-bbc7-41e7-93df-6bd14fd62b0c
+	fromColumn: FACT_DEFICIENCIES.INSPECTION_ID
+	toColumn: FACT_INSPECTIONS.INSPECTION_ID
+
+relationship AutoDetected_dd2b2850-f85f-4a85-943e-44fe606c6605
+	fromColumn: FACT_CERTIFICATES.INSPECTION_ID
+	toColumn: FACT_INSPECTIONS.INSPECTION_ID
+
+relationship AutoDetected_9a12acd6-e415-4bed-98e6-2231a03d5275
+	fromColumn: FACT_INSPECTIONS.IMO
+	toColumn: DIM_SHIP.IMO
+
+relationship AutoDetected_ca14f5c6-30a2-41ba-b41e-48d921922d52
+	isActive: false
+	fromColumn: FACT_DEFICIENCIES.IMO
+	toColumn: DIM_SHIP.IMO
+
+relationship AutoDetected_1bbe83d8-5631-4bfc-9be3-559f59444227
+	isActive: false
+	fromColumn: FACT_CERTIFICATES.IMO
+	toColumn: DIM_SHIP.IMO
+
+relationship AutoDetected_cb6ff06a-b8cf-4127-ab28-c83dc7d7a434
+	fromColumn: FACT_INSPECTIONS.PORT_KEY
+	toColumn: DIM_PORT.PORT_KEY
+
+relationship AutoDetected_ba508c5a-e4fb-4849-85a7-48edaa76e430
+	isActive: false
+	fromColumn: FACT_DEFICIENCIES.PORT_KEY
+	toColumn: DIM_PORT.PORT_KEY
+
+relationship AutoDetected_60226c61-b46a-47cf-bd46-086a094bf682
+	isActive: false
+	fromColumn: FACT_CERTIFICATES.PORT_KEY
+	toColumn: DIM_PORT.PORT_KEY
+
+relationship AutoDetected_e70cee8b-501f-49b3-bd58-7e86e3742e6d
+	fromColumn: FACT_DEFICIENCIES.DEF_CODE
+	toColumn: DIM_DEFICIENCY_TYPE.DEF_CODE
+
+relationship AutoDetected_5cc0a822-6e49-4ef0-8cde-3a3d08584a50
+	fromColumn: FACT_CERTIFICATES.CERT_CODE
+	toColumn: DIM_CERTIFICATES_TYPE.CERT_CODE
+
+relationship d759507c-610a-4c9c-4bf0-453c0a204600
+	fromColumn: FACT_INSPECTIONS.COMPANY_IMO
+	toColumn: DIM_COMPANY.COMPANY_IMO
+

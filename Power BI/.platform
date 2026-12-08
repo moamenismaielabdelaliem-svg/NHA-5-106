@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Vessel_Detention_V2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9c38d3ef-a4e5-483c-b1c7-565da2946d13"
+  }
+}
