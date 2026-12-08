@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 # ---------------- settings ----------------
 BASE = "https://apcis.tmou.org/public/"
 URL = BASE + "?action=getinspections"
-OUT_DIR = "tokyo_2024_out"
+OUT_DIR = os.environ.get("OUT_DIR", "tokyo_2024_out")
 N_SESSIONS = 6          # one worker per session; keep it 6-8 to be gentle on the server
 DELAY = 0.2
 MAX_PAGES = None        # e.g. 5 for a quick test
@@ -23,7 +23,7 @@ HEADLESS = True         # set False if the captcha step fails, to see the page
 
 SEARCH_FILTERS = {
     "imo": "", "callsign": "", "name": "", "compimo": "", "compname": "",
-    "From": "01.01.2024", "Till": "31.12.2024",
+    "From": os.environ.get("FROM_DATE", "01.01.2024"), "Till": os.environ.get("TILL_DATE", "31.12.2024"),
     "authority": "0", "flag": "0", "class": "0", "ro": "0", "type": "0",
     "result": "0", "insptype": "-1",
     "sort1": "0", "sort2": "DESC", "sort3": "0", "sort4": "DESC",

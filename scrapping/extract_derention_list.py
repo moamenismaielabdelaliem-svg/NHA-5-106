@@ -10,11 +10,11 @@ from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
 
 # ---------------- settings ----------------
-YEAR = 2026
-MONTHS = range(1, 13)
+YEAR = int(os.environ.get("DET_YEAR", 2026))
+MONTHS = [int(m) for m in os.environ["DET_MONTHS"].split(",")] if os.environ.get("DET_MONTHS") else range(1, 13)
 BASE = "https://apcis.tmou.org/public/"
 URL = "https://apcis.tmou.org/isss/public_apcis.php?Mode=DetList"
-OUT_DIR = "tokyo_detentions_out"
+OUT_DIR = os.environ.get("DET_OUT_DIR", "tokyo_detentions_out")
 HEADLESS = True
 DELAY = 1.0
 RETRIES = 3
